@@ -42,7 +42,7 @@ export function Benefits() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="h-full rounded-2xl border border-brand/20 bg-[linear-gradient(180deg,#EFF4FF,#FFFFFF)] p-6 sm:p-8">
+            <div className="h-full rounded-2xl border border-brand/20 bg-[linear-gradient(180deg,#E7F3EC,#FFFFFF)] p-6 sm:p-8">
               <p className="text-sm font-semibold uppercase tracking-wider text-brand">With PulseFleet</p>
               <ul className="mt-5 space-y-3">
                 {after.map((a) => (

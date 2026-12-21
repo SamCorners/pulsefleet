@@ -29,7 +29,7 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
-const C = { blue: "#2563EB", teal: "#0D9488", violet: "#7C3AED", amber: "#D97706", grid: "#E3E9F2", axis: "#94A3B8" };
+const C = { blue: "#12704A", teal: "#3E7CB1", violet: "#7C3AED", amber: "#D97706", grid: "#E5E1D6", axis: "#94A3B8" };
 
 export function ProductDemo() {
   const [tab, setTab] = useState<TabId>("live");
@@ -493,7 +493,7 @@ function TripsPanel() {
   );
 }
 
-const tooltipStyle = { borderRadius: 10, border: "1px solid #E3E9F2", fontSize: 12, boxShadow: "0 8px 24px -12px rgb(11 31 58 / .25)" };
+const tooltipStyle = { borderRadius: 10, border: "1px solid #E5E1D6", fontSize: 12, boxShadow: "0 8px 24px -12px rgb(11 31 58 / .25)" };
 
 function FuelPanel() {
   const total = expenseSplit.reduce((a, b) => a + b.value, 0);
@@ -529,7 +529,7 @@ function FuelPanel() {
                   <CartesianGrid vertical={false} stroke={C.grid} />
                   <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: C.axis, fontSize: 11 }} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: C.axis, fontSize: 11 }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} width={40} />
-                  <Tooltip cursor={{ fill: "#F5F8FC" }} contentStyle={tooltipStyle} formatter={(v) => inr(Number(v))} />
+                  <Tooltip cursor={{ fill: "#F6F4EE" }} contentStyle={tooltipStyle} formatter={(v) => inr(Number(v))} />
                   <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: "#475569" }} />
                   <Bar dataKey="fuel" name="Fuel" stackId="a" fill={C.blue} stroke="#fff" strokeWidth={2} />
                   <Bar dataKey="other" name="Other expenses" stackId="a" fill={C.teal} stroke="#fff" strokeWidth={2} radius={[4, 4, 0, 0]} />
@@ -678,7 +678,7 @@ function ReportsPanel() {
                   <CartesianGrid horizontal={false} stroke={C.grid} />
                   <XAxis type="number" domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: C.axis, fontSize: 11 }} />
                   <YAxis type="category" dataKey="name" tickLine={false} axisLine={false} tick={{ fill: "#475569", fontSize: 12 }} width={76} />
-                  <Tooltip cursor={{ fill: "#F5F8FC" }} contentStyle={tooltipStyle} />
+                  <Tooltip cursor={{ fill: "#F6F4EE" }} contentStyle={tooltipStyle} />
                   <Bar dataKey="score" name="Score" fill={C.blue} radius={[0, 4, 4, 0]} barSize={18} />
                 </BarChart>
               ) : (
@@ -686,7 +686,7 @@ function ReportsPanel() {
                   <CartesianGrid vertical={false} stroke={C.grid} />
                   <XAxis dataKey="reg" tickLine={false} axisLine={false} tick={{ fill: C.axis, fontSize: 10 }} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: C.axis, fontSize: 11 }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} width={40} />
-                  <Tooltip cursor={{ fill: "#F5F8FC" }} contentStyle={tooltipStyle} formatter={(v) => inr(Number(v))} />
+                  <Tooltip cursor={{ fill: "#F6F4EE" }} contentStyle={tooltipStyle} formatter={(v) => inr(Number(v))} />
                   <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: "#475569" }} />
                   <Bar dataKey="revenue" name="Revenue" fill={C.blue} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="cost" name="Cost" fill={C.violet} radius={[4, 4, 0, 0]} />

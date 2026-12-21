@@ -11,7 +11,7 @@ export function VehicleScene({ kind, className, title }: { kind: VehicleKind; cl
       <defs>
         <linearGradient id={`sky-${kind}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#E8F0FB" />
-          <stop offset="1" stopColor="#F5F8FC" />
+          <stop offset="1" stopColor="#F6F4EE" />
         </linearGradient>
       </defs>
       <rect width="480" height="270" fill={`url(#sky-${kind})`} />
@@ -100,8 +100,8 @@ const VEHICLES: Record<VehicleKind, React.ReactNode> = {
         <rect key={i} x={14 + i * 48} y="16" width="40" height="34" rx="4" fill="#C9DDF4" />
       ))}
       <path d="M262 16 H276 Q284 16 290 28 L306 60 H262 Z" fill="#C9DDF4" />
-      <path d="M0 70 H320" stroke="#2563EB" strokeWidth="6" />
-      <path d="M0 80 H320" stroke="#0D9488" strokeWidth="3" />
+      <path d="M0 70 H320" stroke="#12704A" strokeWidth="6" />
+      <path d="M0 80 H320" stroke="#3E7CB1" strokeWidth="3" />
       <rect x="312" y="88" width="10" height="10" rx="2" fill="#FEF3C7" />
       {wheel(62, 114)}
       {wheel(256, 114)}

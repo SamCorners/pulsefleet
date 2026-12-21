@@ -124,7 +124,7 @@ export function DemoForm() {
           <div className="relative bg-navy p-8 text-slate-300 sm:p-10">
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:20px_20px]" />
             <div className="relative">
-              <p className="eyebrow !text-[#7AA7FF]">Book a demo</p>
+              <p className="eyebrow !text-[#FFC72C]">Book a demo</p>
               <h2 id="demo-title" className="mt-3 text-3xl font-semibold leading-tight text-white md:text-[36px]">Let’s Find the Right Solution for Your Fleet</h2>
               <p className="mt-4 text-[15px] leading-relaxed">
                 Tell us about your business and discover how PulseFleet can simplify your daily transportation operations.

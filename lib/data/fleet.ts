@@ -35,11 +35,11 @@ export type RouteId = "r1" | "r2" | "r3" | "r4" | "r5";
 
 /** Map is drawn in a 640 × 420 coordinate space. */
 export const routes: Record<RouteId, { d: string; color: string; label: string }> = {
-  r1: { d: "M130 168 C 250 172, 330 186, 420 176 S 560 158, 612 152", color: "#2563EB", label: "Howrah → Sector V" },
-  r2: { d: "M212 26 C 230 128, 246 242, 288 392", color: "#0D9488", label: "Dum Dum → Garia" },
-  r3: { d: "M386 34 C 396 138, 420 230, 458 372", color: "#2563EB", label: "New Town → Ruby" },
+  r1: { d: "M130 168 C 250 172, 330 186, 420 176 S 560 158, 612 152", color: "#12704A", label: "Howrah → Sector V" },
+  r2: { d: "M212 26 C 230 128, 246 242, 288 392", color: "#3E7CB1", label: "Dum Dum → Garia" },
+  r3: { d: "M386 34 C 396 138, 420 230, 458 372", color: "#12704A", label: "New Town → Ruby" },
   r4: { d: "M128 302 C 250 286, 380 300, 566 324", color: "#7C3AED", label: "Behala → Kasba" },
-  r5: { d: "M480 22 C 522 92, 560 150, 620 198", color: "#0D9488", label: "Airport → Rajarhat" },
+  r5: { d: "M480 22 C 522 92, 560 150, 620 198", color: "#3E7CB1", label: "Airport → Rajarhat" },
 };
 
 export const fleetStats = { total: 48, onTrip: 32, available: 10, maintenance: 6 };
@@ -60,8 +60,8 @@ export const vehicles: Vehicle[] = [
 ];
 
 export const statusMeta: Record<VehicleStatus, { label: string; color: string; badge: string }> = {
-  "on-trip": { label: "On Trip", color: "#2563EB", badge: "bg-brand-50 text-brand-600 ring-brand/20" },
-  available: { label: "Available", color: "#0D9488", badge: "bg-teal-50 text-teal ring-teal/20" },
+  "on-trip": { label: "On Trip", color: "#12704A", badge: "bg-brand-50 text-brand-600 ring-brand/20" },
+  available: { label: "Available", color: "#3E7CB1", badge: "bg-sky-50 text-sky-800 ring-sky-700/20" },
   maintenance: { label: "Maintenance", color: "#D97706", badge: "bg-amber-50 text-amber-700 ring-amber-600/20" },
 };
 
@@ -96,8 +96,8 @@ export const fuelWeek = [
 ];
 
 export const expenseSplit = [
-  { name: "Fuel", value: 259200, color: "#2563EB" },
-  { name: "Tolls", value: 31800, color: "#0D9488" },
+  { name: "Fuel", value: 259200, color: "#12704A" },
+  { name: "Tolls", value: 31800, color: "#3E7CB1" },
   { name: "Maintenance", value: 27400, color: "#7C3AED" },
   { name: "Driver allowance", value: 21500, color: "#D97706" },
   { name: "Parking & misc.", value: 6600, color: "#94A3B8" },
