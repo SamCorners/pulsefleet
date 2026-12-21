@@ -2,23 +2,26 @@
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #0b1f3a;
-  --color-navy-700: #13305a;
-  --color-brand: #2563eb;
-  --color-brand-600: #1d4ed8;
-  --color-brand-50: #eff4ff;
-  --color-teal: #0d9488;
-  --color-teal-50: #ecfdf8;
-  --color-surface: #f5f8fc;
-  --color-heading: #0f172a;
-  --color-body: #475569;
-  --color-line: #e3e9f2;
+  --color-navy: #0e3b2e;
+  --color-navy-700: #175240;
+  --color-brand: #12704a;
+  --color-brand-600: #0d5a3b;
+  --color-brand-50: #e7f3ec;
+  --color-teal: #1f9a5e;
+  --color-teal-50: #e9f7ef;
+  --color-surface: #f6f4ee;
+  --color-heading: #10201a;
+  --color-body: #4a5650;
+  --color-line: #e5e1d6;
+  --color-signal: #ffc72c;
+  --color-signal-600: #f2b200;
   --color-amber: #d97706;
   --color-rose: #e11d48;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 1px rgb(15 23 42 / 0.03);
-  --shadow-float: 0 24px 48px -16px rgb(11 31 58 / 0.22), 0 2px 6px rgb(11 31 58 / 0.06);
+  --shadow-card: 0 1px 2px rgb(16 32 26 / 0.04), 0 1px 1px rgb(16 32 26 / 0.03);
+  --shadow-float: 0 24px 48px -16px rgb(14 59 46 / 0.22), 0 2px 6px rgb(14 59 46 / 0.06);
 }
 
 @layer base {
@@ -33,7 +36,7 @@
     @apply bg-white font-sans text-body;
     overflow-x: clip;
   }
-  h1, h2, h3, h4 { @apply text-heading; letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { @apply text-heading font-display; letter-spacing: -0.025em; }
   [id] { scroll-margin-top: 84px; }
   :focus-visible {
     outline: 2px solid var(--color-brand);

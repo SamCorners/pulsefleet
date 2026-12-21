@@ -37,7 +37,7 @@ export function TrackingOptions() {
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {options.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06}>
-              <article className={`flex h-full flex-col rounded-2xl border bg-white p-6 sm:p-7 ${o.featured ? "border-brand/30 shadow-[0_0_0_4px_rgb(37_99_235/0.06)]" : "border-line"}`}>
+              <article className={`flex h-full flex-col rounded-2xl border bg-white p-6 sm:p-7 ${o.featured ? "border-brand/30 shadow-[0_0_0_4px_rgb(18_112_74/0.06)]" : "border-line"}`}>
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand">
                   <o.icon aria-hidden className="h-5 w-5" />
                 </span>
