@@ -67,7 +67,7 @@ export function IndustryWorkflow({ industryId }: { industryId: IndustryId }) {
                 <motion.span
                   layoutId={`pill-${industry.id}`}
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }}
-                  className="absolute -top-14 z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-[13px] font-semibold text-white shadow-[0_10px_24px_-8px_rgb(37_99_235/0.6)]"
+                  className="absolute -top-14 z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 py-2 text-[13px] font-semibold text-white shadow-[0_10px_24px_-8px_rgb(18_112_74/0.6)]"
                 >
                   <s.icon aria-hidden className="h-4 w-4" />
                   {s.tag}
@@ -85,7 +85,7 @@ export function IndustryWorkflow({ industryId }: { industryId: IndustryId }) {
                   className={cn(
                     "relative z-[1] grid h-14 w-14 place-items-center rounded-full border-2 text-base font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-300",
                     done && "border-teal bg-teal text-white",
-                    isActive && "scale-110 border-brand bg-brand text-white shadow-[0_0_0_8px_rgb(37_99_235/0.12)]",
+                    isActive && "scale-110 border-brand bg-brand text-white shadow-[0_0_0_8px_rgb(18_112_74/0.12)]",
                     !done && !isActive && "border-line bg-white text-slate-400 group-hover:border-slate-300 group-hover:text-heading",
                   )}
                 >

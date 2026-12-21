@@ -8,7 +8,7 @@ type Size = "sm" | "md" | "lg";
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_1px_2px_rgb(37_99_235/0.4)] hover:bg-brand-600",
+  primary: "bg-signal text-navy shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_1px_2px_rgb(14_59_46/0.25)] hover:bg-signal-600",
   secondary: "border border-line bg-white text-heading hover:border-slate-300 hover:bg-surface",
   ghost: "text-heading hover:bg-surface",
   dark: "bg-navy text-white hover:bg-navy-700",

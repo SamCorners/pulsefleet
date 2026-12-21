@@ -17,7 +17,7 @@ export function HowItWorks() {
         <SectionHeading
           id="how-title"
           eyebrow="How it works"
-          eyebrowClassName="!text-[#8DB4FF]"
+          eyebrowClassName="!text-[#FFC72C]"
           title={<span className="text-white">Get Started in Four Simple Steps</span>}
           subtitle={<span className="text-slate-300">From sign-up to your first tracked trip, with our team helping you set up.</span>}
         />
@@ -27,8 +27,8 @@ export function HowItWorks() {
             <Reveal key={s.title} delay={i * 0.08}>
               <li className="relative">
                 <div className="flex items-center gap-3 lg:flex-col lg:items-start">
-                  <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-navy-700 text-white shadow-[0_0_0_6px_#0B1F3A]">
-                    <s.icon aria-hidden className="h-6 w-6 text-[#7AA7FF]" />
+                  <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-navy-700 text-white shadow-[0_0_0_6px_#0E3B2E]">
+                    <s.icon aria-hidden className="h-6 w-6 text-[#FFC72C]" />
                     <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] font-bold text-white">{i + 1}</span>
                   </span>
                 </div>

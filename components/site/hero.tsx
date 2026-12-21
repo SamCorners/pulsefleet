@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Bell, Clock3, Gauge, LayoutDashboard, MapPin, Navigation, Route as RouteIcon, Search, UserRound } from "lucide-react";
+import { ArrowRight, Bell, MapPinned, Wallet, Clock3, Gauge, LayoutDashboard, MapPin, Navigation, Route as RouteIcon, Search, UserRound } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { PreviewLabel } from "@/components/ui/badge";
 import { FleetMap } from "@/components/visuals/fleet-map";
@@ -12,41 +12,57 @@ import { fleetStats, routes, statusMeta, vehicles, type VehicleStatus } from "@/
 import { selectIndustry } from "@/lib/industry-select";
 import { cn } from "@/lib/utils";
 
+const promises = [
+  { icon: MapPinned, text: "Live location of every vehicle" },
+  { icon: Bell, text: "Automatic alerts to parents & customers" },
+  { icon: Wallet, text: "Trips, fuel & expenses in one place" },
+];
+
 export function Hero() {
   const reduce = useReducedMotion();
   const fade = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const } };
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[linear-gradient(180deg,#F5F8FC_0%,#FFFFFF_100%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#dbe4f0_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,black,transparent_70%)] opacity-60" />
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-navy text-[#D5E3DC]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,black,transparent_80%)]" />
+      {/* road stripe along the bottom of the band */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2 bg-[repeating-linear-gradient(90deg,#FFC72C_0_48px,transparent_48px_80px)] opacity-80" />
 
-      <div className="container-page grid items-center gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12 lg:pt-20 lg:pb-24">
+      <div className="container-page relative grid items-center gap-12 pt-12 pb-20 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12 lg:pt-20 lg:pb-28">
         <div className="max-w-xl">
-          <motion.p {...fade(0)} className="eyebrow">Fleet Management Software</motion.p>
-          <motion.h1 {...fade(0.05)} id="hero-title" className="mt-4 text-[33px] font-bold leading-[1.08] tracking-[-0.035em] min-[400px]:text-[36px] sm:text-5xl lg:text-[44px] xl:text-[52px]">
-            Track Every Vehicle.
-            <br />
-            Manage Every Trip.
-            <br />
-            <span className="text-brand">Stay in Control.</span>
+          <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-signal" />
+            GPS tracking + fleet management app
+          </motion.p>
+          <motion.h1 {...fade(0.05)} id="hero-title" className="mt-5 text-[34px] font-extrabold leading-[1.06] text-white min-[400px]:text-[38px] sm:text-5xl xl:text-[54px]">
+            See every bus, truck and car on <span className="text-signal">one live map.</span>
           </motion.h1>
           <motion.p {...fade(0.12)} className="mt-6 text-lg leading-relaxed">
-            Manage your vehicles, drivers, routes, fuel and expenses from one platform. Give parents, travellers and customers real-time updates on the journeys that matter to them.
+            PulseFleet tracks your vehicles by GPS and runs your daily fleet work in one app: trips, drivers, fuel and expenses. Parents and customers see where their bus or shipment is on their own phone, so they don’t need to call you.
           </motion.p>
-          <motion.div {...fade(0.18)} className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+          <motion.ul {...fade(0.16)} className="mt-7 grid gap-3 sm:grid-cols-3">
+            {promises.map((p) => (
+              <li key={p.text} className="flex items-start gap-2.5 rounded-xl bg-white/[0.06] p-3 text-[14px] font-medium leading-snug text-white sm:flex-col sm:gap-2">
+                <p.icon aria-hidden className="h-5 w-5 shrink-0 text-signal" />
+                {p.text}
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.div {...fade(0.2)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/#book-demo" size="lg">
               Book a Free Demo <ArrowRight aria-hidden className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href="/#solutions" size="lg" variant="secondary">
-              Explore Our Solutions
+            <ButtonLink href="/#product" size="lg" variant="secondary" className="border-white/25 bg-transparent text-white hover:border-white/50 hover:bg-white/10">
+              See the dashboard
             </ButtonLink>
           </motion.div>
 
-          <motion.div {...fade(0.24)} className="mt-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Built for fleets in</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+          <motion.div {...fade(0.24)} className="mt-9">
+            <p className="text-[13px] font-semibold text-white/60">Made for</p>
+            <ul className="mt-2.5 flex flex-wrap gap-2">
               {industries.map((ind) => (
                 <li key={ind.id}>
                   <a
@@ -55,10 +71,10 @@ export function Hero() {
                       e.preventDefault();
                       selectIndustry(ind.id, true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[13px] font-medium text-heading transition-colors hover:border-brand/40 hover:text-brand"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:border-signal hover:text-signal"
                   >
-                    <ind.icon aria-hidden className="h-3.5 w-3.5 text-brand" />
-                    {ind.shortName}
+                    <ind.icon aria-hidden className="h-3.5 w-3.5 text-signal" />
+                    {ind.name}
                   </a>
                 </li>
               ))}
@@ -201,7 +217,7 @@ function ParentPhone() {
           <div className="relative mt-1.5 h-[70px] overflow-hidden rounded-lg bg-[#EEF3F8]">
             <svg viewBox="0 0 160 70" className="h-full w-full" aria-hidden>
               <path d="M-5 50 C 40 45, 60 20, 100 26 S 150 14, 170 10" stroke="white" strokeWidth="7" fill="none" />
-              <path d="M10 48 C 40 45, 60 20, 100 26 S 130 18, 140 15" stroke="#2563EB" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <path d="M10 48 C 40 45, 60 20, 100 26 S 130 18, 140 15" stroke="#12704A" strokeWidth="3" fill="none" strokeLinecap="round" />
               <circle cx="40" cy="42" r="6" fill="#F2B705" stroke="white" strokeWidth="2" />
               <path d="M140 15 c-3 -4 -4 -6 -4 -8 a4 4 0 1 1 8 0 c0 2 -1 4 -4 8z" fill="#0F172A" />
             </svg>
