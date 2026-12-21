@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy: #0b1f3a;
+  --color-navy-700: #13305a;
+  --color-brand: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-50: #eff4ff;
+  --color-teal: #0d9488;
+  --color-teal-50: #ecfdf8;
+  --color-surface: #f5f8fc;
+  --color-heading: #0f172a;
+  --color-body: #475569;
+  --color-line: #e3e9f2;
+  --color-amber: #d97706;
+  --color-rose: #e11d48;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 1px rgb(15 23 42 / 0.03);
+  --shadow-float: 0 24px 48px -16px rgb(11 31 58 / 0.22), 0 2px 6px rgb(11 31 58 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-white font-sans text-body;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { @apply text-heading; letter-spacing: -0.02em; }
+  [id] { scroll-margin-top: 84px; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/* Map "live" pulse */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.marker-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes dash-flow { to { stroke-dashoffset: -24; } }
+.route-flow { animation: dash-flow 1.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-pulse, .route-flow { animation: none; }
+}
